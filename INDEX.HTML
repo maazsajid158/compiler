@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>🧠MiniLang++ Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🧠 MiniLang++ Code Analyzer</h1>
+    <textarea id="codeInput" placeholder="Paste your MiniLang++ code here..."></textarea>
+    <button onclick="analyzeCode()">Analyze</button>
+
+    <div class="output-section">
+      <h2>🔹 Tokens</h2>
+      <pre id="tokens"></pre>
+    </div>
+
+    <div class="output-section">
+      <h2>🌳 Abstract Syntax Tree (AST)</h2>
+      <div id="astViewer" class="tree-view"></div>
+    </div>
+
+    <div class="output-section">
+      <h2>🔹 Symbol Table</h2>
+      <pre id="symbolTable"></pre>
+    </div>
+
+    <div class="output-section">
+      <h2>🔍 Semantic Errors</h2>
+      <pre id="semanticErrors"></pre>
+    </div>
+
+    <div class="output-section">
+      <h2>🔹 Three Address Code (TAC)</h2>
+      <pre id="tac"></pre>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script type="text/javascript">
+    (function (l) {
+      if (l.search[1] === "/") {
+        var decoded = l.search
+          .slice(1)
+          .split("&")
+          .map(function (s) {
+            return s.replace(/~and~/g, "&");
+          })
+          .join("?");
+        window.history.replaceState(
+          null,
+          null,
+          l.pathname.slice(0, -1) + decoded + l.hash
+        );
+      }
+    })(window.location);
+  </script>
+</body>
+</html>
